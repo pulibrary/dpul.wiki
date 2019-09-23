@@ -27,6 +27,7 @@ Scenario: Looking at the data objects for an item when what you have is its url
 config = CatalogController.blacklight_config
 repo = FriendlyIdRepository.new(config)
 noid = "8049g8406"
+
 # if you know there's just one you can do
 # docs = repo.find(noid)["response"]["docs"]
 # but if there might be more you need
