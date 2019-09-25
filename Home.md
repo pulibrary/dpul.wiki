@@ -6,12 +6,12 @@ Created from Figgy collections and have Resources. They can have custom fields.
 
 ### Resources
 
-A Resource is mostly a manifest url. Data is indexed from the manifest into solr. Look at a `Spotlight::Resource` to see a couple other fields. 
+A Resource is mostly a manifest url. Data is indexed from the manifest into solr. Look at a `IIIFResource` to see a couple other fields. 
 
 The manifest url is indexed in solr as `content_metadata_iiif_manifest_field_ssi`. Two Resources may have the same manifest url. That's because pomegranate saves the resource as a member of its exhibit. So if one figgy resource is in two exhibits, it will be two resources in dpul. Note this is our local implementation; default spotlight does not create multiple resources, but instead uses prefixed solr fields to distinguish between data relevant to different exhibits.
 
 ### SolrDocumentSidecar
-A record in the DB that stores some extra data about the resource in the form of a hash of solr fields / values in an attribute called `data`. It appears to store data that it got from the manifest as well as custom fields.
+A record in the DB that stores exhibit-specific data about the resource in the form of a hash of solr fields / values in an attribute called `data`. The keys in this data attribute are prefixed with the exhibit name as it's actually saved into the index. It stores any metadata field it's configured to display on that exhibit -- some that come from figgy and some custom fields.
 
 ## Resource IDs
 
@@ -35,7 +35,10 @@ docs = repo.search(q: "access_identifier_ssim:#{noid}")["response"]["docs"]
 
 resources = docs.map{|doc| Spotlight::Resource.find(doc["spotlight_resource_id_ssim"].first.split("/").last)}
 
-sidecars = resources.map{|r| Spotlight::SolrDocumentSidecar.where(resource_id: r.id)}
+sidecars = resources.map{|r| Spotlight::SolrDocumentSidecar.where(resource_id: r.id)} 
+
+# get to a solr document from a resource:
+iiif_resource.document_builder.documents_to_index.first
 ```
 
 ## Indexing collections in your development environment
