@@ -2,6 +2,8 @@
 
 Created from Figgy collections and have Resources. They can have custom fields.
 
+TODO: what/why is an exhibit proxy?
+
 ## Resources
 
 A Resource is mostly a manifest url. Data is indexed from the manifest into solr. Look at a `IIIFResource` to see a couple other fields. 
