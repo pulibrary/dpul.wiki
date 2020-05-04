@@ -11,6 +11,9 @@ The manifest url is indexed in solr as `content_metadata_iiif_manifest_field_ssi
 ## SolrDocumentSidecar
 A record in the DB that stores exhibit-specific data about the resource in the form of a hash of solr fields / values in an attribute called `data`. The keys in this data attribute are prefixed with the exhibit name as it's actually saved into the index. It stores any metadata field it's configured to display on that exhibit -- some that come from figgy and some custom fields.
 
+TODO:
+* How do fields from figgy end up in a sidecar as opposed to the resource itself?
+
 ## Resource IDs
 
 1. Database id. These are sequential and are indexed in solr as `spotlight_resource_id_ssim`.
