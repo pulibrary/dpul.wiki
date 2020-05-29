@@ -9,7 +9,7 @@ Every message sent to the figgy_events fanout exchange is copied to every queue 
   * These are durable exchanges and durable queues. this means that even if there's no client connected they stick around.
 
 If you need to look at a message from the queue, you can pull it out and set it to nack requeue, that way it will go back on the queue after you have retrieved it
-  * In figgy use the cap task `cap production rabbitmq:console` to launch rabbitmq (vpn required)
+  * In figgy use the cap task `cap production rabbitmq:console` to launch rabbitmq (vpn required; find password in ansible vault)
   * Go to queues > select queue > click "get message" (ack mode should be "ack
 message requeue true")
 
