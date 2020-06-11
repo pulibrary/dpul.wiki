@@ -1,4 +1,4 @@
-These notes are incomplete but may be expanded in the future.
+For more background see [the relevant architecture decision record](https://github.com/pulibrary/pomegranate/blob/master/architecture-decisions/0003-synchronization-via-rabbitmq.md)
 
 Capistrano's worker restart runs tasks for both sidekiq and sneakers workers.
 
