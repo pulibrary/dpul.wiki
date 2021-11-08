@@ -22,6 +22,10 @@ TODO:
 1. Solr document id. These are opaque, assigned by solr, and used as the document_id for saved bookmarks.
 1. Access id aka noid. These are used for dpul urls and are based on arks. These are indexed as `access_identifier_ssim`
 
+## Finding a Database id when you have the dpul url
+
+add `/raw` to the end of the dpul url and look for the field `spotlight_resource_id_ssim`
+
 ## Helpful snippets for poking around in a console
 
 Scenario: Looking at the data objects for an item when what you have is its url
@@ -40,6 +44,6 @@ resources = docs.map{|doc| Spotlight::Resource.find(doc["spotlight_resource_id_s
 
 sidecars = resources.map{|r| Spotlight::SolrDocumentSidecar.where(resource_id: r.id)} 
 
-# get to a solr document from a resource:
+## get to a solr document from a resource:
 iiif_resource.document_builder.documents_to_index.first
 ```
